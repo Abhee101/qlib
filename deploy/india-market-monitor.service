@@ -1,0 +1,22 @@
+[Unit]
+Description=Qlib Upstox NIFTY derivatives market monitor
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=qlib
+Group=qlib
+WorkingDirectory=/opt/qlib
+EnvironmentFile=/etc/qlib/india-market-monitor.env
+ExecStart=/opt/qlib/.venv/bin/python examples/india_derivatives/live_monitor.py --expiry current_week --mode full --output /var/lib/qlib-india/nifty_live.jsonl --instrument-output /var/lib/qlib-india/nifty_instruments.csv
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/qlib-india
+
+[Install]
+WantedBy=multi-user.target
